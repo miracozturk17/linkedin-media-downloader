@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+    <title>LinkedIn Medya İndirici</title>
+  </head>
+  <body class="panel">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" id="brandMark"></span>
+        <div class="brand-text">
+          <strong>Medya İndirici</strong>
+          <span class="brand-sub" id="brandSub">Akış</span>
+        </div>
+      </div>
+      <button class="ghost-btn" id="viewToggle">
+        <span id="viewToggleIcon"></span>
+        <span id="viewToggleLabel">Geçmiş</span>
+      </button>
+    </header>
+
+    <div class="subbar" id="subbar">
+      <span class="count" id="count">İçerik taranıyor…</span>
+      <div class="subbar-actions" id="subbarActions"></div>
+    </div>
+
+    <main class="list" id="list"></main>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="icons.js"></script>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="docx-export.js"></script>
+    <script src="pdf-build.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

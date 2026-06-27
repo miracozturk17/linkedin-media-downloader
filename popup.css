@@ -1,0 +1,231 @@
+/* popup.css — popup layout (~360px) */
+.popup {
+  width: 360px;
+  min-height: 180px;
+  background: var(--canvas);
+}
+
+.popup-body {
+  padding: 14px;
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 36px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.spin-dark {
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 700;
+  margin: 0 2px 8px;
+}
+
+/* current content card */
+.current-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sh-1);
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.1s ease, border-color 0.18s ease;
+}
+.current-card:hover {
+  box-shadow: var(--sh-2);
+  border-color: var(--line-strong);
+}
+.current-card:active {
+  transform: scale(0.995);
+}
+
+.current-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+}
+.current-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.current-media .thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+}
+.current-media .thumb-fallback svg {
+  width: 34px;
+  height: 34px;
+  opacity: 0.6;
+}
+
+.current-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px 4px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  object-fit: cover;
+  flex: none;
+}
+.avatar-fallback {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex: none;
+}
+.current-author {
+  min-width: 0;
+  flex: 1;
+}
+.current-author .name {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.current-author .sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.current-text {
+  padding: 4px 13px 13px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+.current-text .muted {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.popup-footer {
+  padding: 12px 14px 14px;
+}
+.open-panel {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 650;
+  transition: background 0.16s ease, transform 0.08s ease;
+}
+.open-panel:hover {
+  background: var(--ink-2);
+}
+.open-panel:active {
+  transform: translateY(1px);
+}
+.open-panel span {
+  display: inline-grid;
+  place-items: center;
+}
+.open-panel span svg {
+  width: 17px;
+  height: 17px;
+}
+.open-panel-arrow {
+  margin-left: -2px;
+  opacity: 0.7;
+}
+
+/* secondary quick actions in popup */
+.quick-row {
+  margin-top: 9px;
+  display: flex;
+  gap: 8px;
+}
+.quick-row .btn-download {
+  flex: 1;
+  justify-content: center;
+}
+.btn-word {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+  white-space: nowrap;
+}
+.btn-word:hover {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-word svg {
+  width: 15px;
+  height: 15px;
+}
+.btn-word.is-busy {
+  pointer-events: none;
+  opacity: 0.75;
+}
+.btn-word .spin {
+  border-color: var(--line-strong);
+  border-top-color: var(--accent);
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-2);
+  z-index: 50;
+  max-width: 88%;
+  text-align: center;
+}
